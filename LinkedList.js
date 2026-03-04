@@ -3,7 +3,7 @@ import Node from "./Node.js";
 class LinkedList {
   constructor() {
     this.head = null;
-    this.size = 0;
+    this._size = 0;
   }
 
   append(value) {
@@ -21,7 +21,7 @@ class LinkedList {
       current.nextNode = newNode;
     }
 
-    this.size++;
+    this._size++;
   }
 
   prepend(value) {
@@ -29,7 +29,7 @@ class LinkedList {
   }
 
   size() {
-
+    return this._size;
   }
 
   head() {
