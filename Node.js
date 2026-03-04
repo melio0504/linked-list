@@ -1,6 +1,6 @@
 class Node {
-  constructor() {
-    this.value = null;
+  constructor(data) {
+    this.value = data;
     this.nextNode = null;
   }
 }
