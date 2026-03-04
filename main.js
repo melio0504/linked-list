@@ -1,5 +1,6 @@
-import Node from "./Node";
-import LinkedList from "./LinkedList";
+import LinkedList from "./LinkedList.js";
 
-// TODO:
-// Implement how to do Linked List
+const linkedList = new LinkedList();
+
+console.log(linkedList);
+
