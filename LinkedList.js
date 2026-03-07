@@ -43,8 +43,8 @@ class LinkedList {
     return this.head;
   }
 
-  tail() {
-
+  getTail() {
+    return this.tail;
   }
 
   at(index) {
