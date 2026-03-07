@@ -12,14 +12,10 @@ class LinkedList {
 
     if (!this.head) {
       this.head = newNode;
+      this.tail = newNode;
     } else {
-      let current = this.head;
-
-      while (current.nextNode) {
-        current = current.nextNode;
-      }
-
-      current.nextNode = newNode;
+      this.tail.nextNode = newNode;
+      this.tail = newNode;
     }
 
     this._size++;
