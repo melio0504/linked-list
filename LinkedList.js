@@ -129,7 +129,30 @@ class LinkedList {
   }
 
   insertAt(index, ...value) {
+    if (index < 0 || index > this._size) return;
 
+    for (let i = 0; i < value.length; i++) {
+      const newNode = new Node(value[i]);
+
+      if (index === 0) {
+        newNode.nextNode = this.head;
+        this.head = newNode;
+
+        if (!this.tail) this.tail = newNode;
+      } else {
+        const prev = this.at(index - 1);
+
+        newNode.nextNode = prev.nextNode;
+        prev.nextNode = newNode;
+
+        if (prev === this.tail) {
+          this.tail = newNode;
+        }
+      }
+
+      this._size++;
+      index++;
+    }
   }
 
   removeAt(index) {
