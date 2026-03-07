@@ -3,6 +3,7 @@ import Node from "./Node.js";
 class LinkedList {
   constructor() {
     this.head = null;
+    this.tail = null;
     this._size = 0;
   }
 
