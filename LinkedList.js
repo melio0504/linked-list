@@ -115,7 +115,17 @@ class LinkedList {
   }
 
   toString() {
+    let current = this.head;
+    let string = '';
 
+    while (current) {
+      string += `| ${current.value}  | -> `;
+      current = current.nextNode;
+    }
+
+    string += 'null';
+
+    return string;
   }
 
   insertAt(index, ...value) {
