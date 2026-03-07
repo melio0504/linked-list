@@ -62,7 +62,30 @@ class LinkedList {
   }
 
   pop() {
+    if (!this.head) return null;
 
+    if (this._size === 1) {
+      const removed = this.head;
+      this.head = null;
+      this.tail = null;
+      this._size--;
+
+      return removed;
+    }
+
+    let current = this.head;
+
+    while (current.nextNode !== this.tail) {
+      current = current.nextNode;
+    }
+
+    const removed = this.tail;
+    current.nextNode = null;
+    this.tail = current;
+
+    this._size--;
+
+    return removed;
   }
 
   contains(value) {
