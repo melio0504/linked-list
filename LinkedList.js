@@ -156,7 +156,33 @@ class LinkedList {
   }
 
   removeAt(index) {
+    if (index < 0 || index >= this._size) return null;
 
+    if (index === 0) {
+      const removed = this.head;
+      this.head = this.head.nextNode;
+
+      if (this._size === 1) {
+        this.tail = null;
+      }
+
+      this._size--;
+
+      return removed;
+    }
+
+    const prev = this.at(index - 1);
+    const removed = prev.nextNode;
+
+    prev.nextNode = removed.nextNode;
+
+    if (removed === this.tail) {
+      this.tail = prev;
+    }
+
+    this._size--;
+
+    return removed;
   }
 }
 
