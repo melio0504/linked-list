@@ -48,7 +48,17 @@ class LinkedList {
   }
 
   at(index) {
+    if (index < 0 || index >= this._size) return null;
 
+    let current = this.head;
+    let i = 0;
+
+    while (i < index) {
+      current = current.nextNode;
+      i++;
+    }
+
+    return current;
   }
 
   pop() {
