@@ -39,8 +39,8 @@ class LinkedList {
     return this._size;
   }
 
-  head() {
-
+  getHead() {
+    return this.head;
   }
 
   tail() {
